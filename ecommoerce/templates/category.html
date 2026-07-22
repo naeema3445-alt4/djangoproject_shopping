@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class=" mt-1" style="margin-bottom:30px;">
+    <img src="{% static 'images/ban4.jpg' %}" height="490px" width="100%">
+
+</div>
+<div class="container-fluid " style="margin-bottom:100px">
+    <h3 class="text-center text-light fw-bold">Our Collections</h3>
+    <p class="text-light"  style="txt-align:justify;line-height:2;">This website aims the availability of all things under one roof. The categories we provide are Groceries,Food items, Electronics,Fashion and Furniture. People those who visit our website wouldn't get disappoint. This makes our customers easy to buy whatever they want. A vast number of collections available for each categories. </p>
+</div>
+
+<div class="container-fluid " style="margin-bottom:100px">
+    <div class="row">
+        {% for i in c %}
+            <div class="col-sm-4">
+                 <div class="card rounded" style="width:25rem; border-width:2px;border-color:#4A82C1">
+
+                     <img src="{{i.image.url}}" width="100%" height="200px" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">{{i.name}}</h5>
+                            <p class="card-text" style="text-align:justify; background-color:">{{i.desc}}.</p>
+                            <a href="{% url 'shop:products' i.id%}" style="position:relative;left:25%;width:150px;" class="btn btn-primary">Go to Product</a>
+                        </div>
+                 </div>
+
+
+            </div>
+          {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
